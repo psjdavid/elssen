@@ -1,0 +1,48 @@
+{
+  const menu = document.getElementById('menu');
+  const mnav = document.getElementById('mnav');
+  const close = document.getElementById('mclose');
+  if (menu && mnav) {
+    const set = open => {
+      mnav.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    menu.addEventListener('click', () => set(true));
+    close.addEventListener('click', () => set(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  }
+
+  const f = document.getElementById('qf');
+  if (f) {
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const v = id => document.getElementById(id).value.trim();
+    const done = document.getElementById('done');
+    const err = document.getElementById('err');
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      err.textContent = '';
+      if (!v('qName') || !v('qTel') || !v('qBody')) { err.textContent = '이름, 연락처, 문의 내용을 입력해 주세요.'; return; }
+      if (!document.getElementById('qOk').checked) { err.textContent = '개인정보 수집에 동의해 주세요.'; return; }
+      const txt = `[${v('qType')}]\n회사·기관: ${v('qOrg') || '-'}\n이름: ${v('qName')}\n연락처: ${v('qTel')}\n이메일: ${v('qMail') || '-'}\n\n${v('qBody')}`;
+      const href = 'mailto:smart@elssen.kr?subject=' + encodeURIComponent('[홈페이지 문의] ' + v('qType')) + '&body=' + encodeURIComponent(txt);
+      done.innerHTML = `<b>문의 내용이 정리됐습니다.</b> 아래 버튼으로 메일을 보내거나, 내용을 복사해 smart@elssen.kr로 보내 주세요.<pre>${esc(txt)}</pre><div class="btns" style="margin-top:8px"><a class="btn o" href="${esc(href)}">메일 앱으로 보내기</a><button type="button" class="btn w" id="cp">내용 복사</button></div>`;
+      done.hidden = false;
+      document.getElementById('cp').addEventListener('click', async ev => {
+        try { await navigator.clipboard.writeText(txt); ev.target.textContent = '복사됨'; }
+        catch (_) { ev.target.textContent = '복사가 막혔어요. 직접 선택해 복사해 주세요'; }
+      });
+    });
+  }
+
+  new MutationObserver(() => {
+    for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+      let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+      c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+    }
+  }).observe(document, { childList: true, subtree: true });
+  for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+    let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+    c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+  }
+}

@@ -5,12 +5,23 @@
 ## 구성
 
 ```
-index.html      한 페이지짜리 홈페이지 (HTML·CSS·JS 한 파일)
-img/            제품 사진, 로고, 파비콘
+*.html          페이지 (홈, 회사소개 4, 제품 5, AIoT 1, 고객센터 3, 개인정보처리방침)
+css/style.css   공통 스타일
+js/site.js      모바일 메뉴, 문의 폼
+img/            제품 사진, 로고, 아이콘
+_build/build.py 페이지 생성기 (머리말·메뉴·바닥글 공통 관리)
 .nojekyll       GitHub Pages가 파일을 그대로 서빙하도록 하는 빈 파일
 ```
 
-빌드 과정은 없습니다. `index.html`을 브라우저로 열면 바로 보입니다.
+## 수정하는 법
+
+`*.html`을 직접 고치지 말고 `_build/build.py` 안의 본문·데이터를 고친 뒤 실행하세요.
+
+```
+python3 _build/build.py
+```
+
+메뉴는 `MENU`, 제품 사양은 `EQ`, 연혁은 `HISTORY`, 특허는 `PATENTS`, 영상은 `VIDEOS`에 있습니다.
 
 ## GitHub Pages 켜기
 
