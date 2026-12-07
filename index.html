@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엘센 Elssen</title>
+<meta name="description" content="(주)엘센은 한국전자통신연구원(ETRI) 연구원 창업기업으로, 스마트 산업안전 시스템 엘세이프큐(ElsafeQ)와 빛 알림 무드등 미나엘을 만드는 IoT 센서 디바이스 전문 기업입니다.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE  믿음직한 제조 기업. 차분하고 정확하게, 현장의 언어로.
+   IDEA   공사 현장의 안전 표지판과 제품 사양서. 굵은 띠, 정돈된 스펙 표.
+   PICTURE 철골 위 안전고리가 신호를 보내 경광등이 켜지는 장면 (SVG)
+   COLOUR 흰 바탕과 하늘색 띠, 로고의 파랑 주조, 하늘색(미나엘) 보조, 안전 주황 강조
+   TYPE   Pretendard 하나로 800/600/400. LAYOUT 띠 단위 섹션, 1200px 안쪽, 600px 아래는 한 줄 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1620);--soft:light-dark(#eef7fd,#132433);--ink:light-dark(#14201f,#e8efee);--mute:light-dark(#566664,#9fb0ad);--line:light-dark(#d4e6f3,#23384a);--teal:#1f6fa6;--tealD:light-dark(#10304f,#0c2238);--sky:#5ab8ea;--skyL:light-dark(#e3f3fc,#112a3d);--skyM:light-dark(#c9e8f9,#17364f);--org:#f2661c;--card:light-dark(#ffffff,#111d29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:19px;font-weight:700}
+.wrap{max-width:1200px;margin:0 auto}.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700}
+.btn.o{background:var(--org);color:#fff}.btn.w{border-color:currentColor}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.draft{display:inline-block;font-size:13px;color:var(--org);border:1px dashed var(--org);border-radius:6px;padding:1px 8px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:1290px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.lg{height:40px;width:auto;display:block;border-radius:6px}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lg{background:#fff;padding:3px 6px;height:42px}}:root[data-theme=dark] .lg{background:#fff;padding:3px 6px;height:42px}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--mute);letter-spacing:0}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{background:var(--soft)}
+.lang{font-size:13px;color:var(--mute);white-space:nowrap}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;min-width:44px;color:inherit;font:inherit}
+@media(max-width:900px){.menu{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:8px 16px 16px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.lang{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="엘센 홈">
+      <img class="lg" src="img/logo.png" alt="elssen The Smart Sensor" width="588" height="201">
+      <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">엘센 홈</span>
+    </a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">메뉴</button>
+    <nav class="nav" id="nav" aria-label="주 메뉴">
+      <a href="#elsafeq">엘세이프큐</a><a href="#minael">미나엘</a><a href="#lineup">제품 전체</a><a href="#tech">기술·특허</a><a href="#about">회사소개</a><a href="#contact">문의</a>
+    </nav>
+    <span class="lang">KOR · ENG · 中文 · 日本語</span>
+  </div>
+</header>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--skyL),light-dark(#f7fbfe,#0d1620));color:var(--ink);padding-top:clamp(40px,6vw,80px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.hero p{font-size:17px;color:var(--mute);max-width:46ch;margin:18px 0 26px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;}
+.hero .btn.w{color:var(--teal)}
+.kick{font-weight:700;color:var(--teal);margin-bottom:14px;display:block}
+.scene{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 20px 50px -20px rgba(16,60,100,.45);aspect-ratio:1600/839;object-fit:cover}
+.facts{background:var(--skyM);color:var(--ink)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.facts div{padding:20px max(2vw,14px);border-left:1px solid rgba(31,111,166,.18)}
+.facts div:first-child{border-left:0}
+.facts b{color:var(--teal);display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div{border-top:1px solid rgba(31,111,166,.18)}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kick">ETRI 연구원 창업기업 · IoT 센서 디바이스</span>
+      <h1>현장의 신호를 읽어<br>사람을 지킵니다</h1>
+      <p>엘센은 센서와 회로를 직접 설계하고, 디바이스부터 게이트웨이와 앱까지 만드는 회사입니다. 고소작업 현장의 안전고리에서 집 안의 작은 무드등까지, 놓치기 쉬운 신호를 사람에게 전합니다.</p>
+      <div class="cta"><a class="btn o" href="#contact">도입·견적 문의</a><a class="btn w" href="#elsafeq">엘세이프큐 보기</a></div>
+    </div>
+    <img class="scene" src="img/hero-hook.jpg" width="1600" height="839" alt="파이프에 걸린 스마트 안전고리 후크꼭, 체결 상태를 알리는 초록 불이 켜져 있다">
+  </div>
+</section>
+<section class="facts" aria-label="주요 사실">
+  <div class="wrap">
+    <div><b>2015</b><span>ETRI 연구원 창업</span></div>
+    <div><b>16건</b><span>등록 특허 (한국·중국·일본)</span></div>
+    <div><b>혁신제품</b><span>후크꼭 지정 2025–2028</span></div>
+    <div><b>6종</b><span>엘세이프큐 산업안전 라인업</span></div>
+  </div>
+</section>
+
+<style>
+.eq-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--soft);color:var(--teal);padding:4px 10px;border-radius:6px;margin-bottom:12px}
+.eq-points{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.eq-points li{padding:12px 14px;border-left:4px solid var(--org);background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.prod img{width:100%;height:190px;object-fit:contain;background:#fff;border-radius:10px}
+.prod .en{font-size:13px;color:var(--mute);font-weight:600}
+.prod p{margin:0;font-size:15px;color:var(--mute)}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:6px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.spec dt{color:var(--mute)}.spec dd{margin:0;text-align:right;white-space:nowrap}
+.common{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}.eq-head{grid-template-columns:1fr}}
+@media(max-width:560px){.grid6{grid-template-columns:1fr}}
+</style>
+<section class="band" id="elsafeq">
+  <div class="wrap">
+    <div class="eq-head">
+      <div>
+        <span class="tag">B2B · 스마트 산업안전 시스템</span>
+        <h2>엘세이프큐 ElsafeQ</h2>
+        <p class="lead">안전고리 체결, 안전모 착용, 가시설물 기울임, 개구부 개폐. 현장 관리자가 눈으로 일일이 확인하던 일을 센서가 대신 지켜보고, 위험하면 빛과 소리로 바로 알립니다. 실제 현장 테스트를 거쳐 기업 고객에게 공급하고 있습니다.</p>
+      </div>
+      <ul class="eq-points">
+        <li><b>체결 상태 4단계</b> — 체결 · 미체결 · 주의 체결 · 몸 체결을 LED로 구분</li>
+        <li><b>현장 경보</b> — 미체결이나 위험 기울임이면 알림꼭이 음성·경광등으로 경고</li>
+        <li><b>관리자 모니터링</b> — 작업자 앱과 관리자 앱으로 체결 기록과 기기 상태 확인</li>
+      </ul>
+    </div>
+    <div class="grid6" id="eqGrid"></div>
+    <p class="common">공통 사양: KC 인증 · 사용온도 -10 ~ +50℃ · 사용습도 20 ~ 80%RH. 현장 상황에 따라 연결 방식과 구성품이 달라집니다.</p>
+  </div>
+</section>
+
+<style>
+.cfg{background:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+.cfg table{background:var(--card);border-radius:12px;overflow:hidden;margin-top:24px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<section class="band cfg" aria-labelledby="cfgT">
+  <div class="wrap">
+    <h2 id="cfgT">현장별 구성 안내</h2>
+    <p class="lead">필요한 감지 대상에 따라 장치를 고르고, 경고가 필요하면 알림꼭을 더합니다. 통신형 닫힘꼭 등 기타 옵션은 문의해 주세요.</p>
+    <table class="stack">
+      <thead><tr><th>현장 상황</th><th>필요한 장치</th><th>추가 구성품</th><th>특징</th></tr></thead>
+      <tbody id="cfgBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+.mn{background:var(--skyL)}
+.mn .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.mn .tag{background:var(--bg);color:#1f6f97}
+.feat{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:14px}
+.feat li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.feat i{width:36px;height:36px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-style:normal;font-weight:800;color:#0c3550}
+.feat b{display:block}.feat span{color:var(--mute);font-size:15px}
+.mn .btn.w{color:var(--ink)}
+.mn-fig{margin:0;display:grid;gap:12px}.mn-pic{width:100%;height:auto;border-radius:16px;display:block}.mn-sub{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}.mn-sub img{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:760px){.mn .wrap{grid-template-columns:1fr}.mn-fig{order:-1}.mn-pic{max-height:420px;object-fit:cover}}
+</style>
+<section class="band mn" id="minael">
+  <div class="wrap">
+    <figure class="mn-fig"><img class="mn-pic" src="img/minael-signal.jpg" width="900" height="1018" alt="스마트폰 앱과 연결된 미나엘. 빛 알람 무드등, 무드등 타이머, 온습도 확인 기능"><div class="mn-sub"><img src="img/minael-colors.jpg" width="700" height="699" alt="핑크·그린·블루 세 가지 색상의 미나엘" loading="lazy"><img src="img/minael-room.jpg" width="900" height="507" alt="거실 탁자 위에서 은은하게 빛나는 미나엘" loading="lazy"></div></figure>
+    <div>
+      <span class="tag">B2C · 스마트 무드등</span>
+      <h2>소리 대신 빛으로 알려 주는<br>미나엘 Minael</h2>
+      <p class="lead">미나엘은 '미래를 나누는 엘센'의 줄임말입니다. 소리를 듣기 어려운 분들도 소식을 놓치지 않도록 빛으로 알리는 데서 출발했습니다. 스마트폰과 연결해 쓰는 손바닥만 한 무드등입니다.</p>
+      <ul class="feat">
+        <li><i>1</i><div><b>빛 알림</b><span>전화가 오면 파란 불, 카톡·문자가 오면 초록 불로 알려 줍니다. 아기를 재울 때나 집중할 때도 조용히.</span></div></li>
+        <li><i>2</i><div><b>온도·습도 확인</b><span>온습도와 불쾌지수를 실시간으로 보고, 일·주·월 그래프로 기록합니다.</span></div></li>
+        <li><i>3</i><div><b>안부 메시지</b><span>정한 시간 동안 한 번도 터치하지 않으면 미리 정한 번호로 문자를 보냅니다.</span></div></li>
+        <li><i>4</i><div><b>터치 무드등 · 충전식</b><span>앱 7단계·터치 3단계 밝기, 타이머. 약 2시간 충전으로 최대 5일(조명 미사용 시).</span></div></li>
+      </ul>
+      <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn o" href="https://naver.me/xvSQJUlY">네이버 스마트스토어에서 구매</a>
+        <a class="btn w" href="https://play.google.com/store/apps/details?id=com.elssen.minaelapp">미나엘 앱 (Android)</a>
+      </div>
+      <p class="small">모델 ME1-S · KC 인증. 조명 사용 중이나 충전 중에는 온습도 값에 오차가 생길 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.lu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.lu h3{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.lu h3 small{font-size:13px;color:var(--mute);font-weight:600}
+.lu ul{list-style:none;padding:0;margin:0}
+.lu li{padding:14px 0;border-bottom:1px solid var(--line)}
+.lu li.ph{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center}.lu li img{width:88px;height:88px;object-fit:cover;border-radius:10px;background:#fff}.lu li b{display:block}.lu li span{font-size:15px;color:var(--mute)}
+.pill{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;color:var(--mute);vertical-align:2px}
+@media(max-width:760px){.lu{grid-template-columns:1fr}}
+</style>
+<section class="band" id="lineup">
+  <div class="wrap">
+    <h2>센서 디바이스 전체 라인업</h2>
+    <p class="lead">헬스케어와 생활·산업 환경 분야의 센서 디바이스도 함께 공급합니다. 고객 요구에 맞춘 설계와 제작도 가능합니다.</p>
+    <div class="lu">
+      <div><h3>IoT 헬스케어 <small>체온·맥박·낙상</small></h3><ul id="luH"></ul></div>
+      <div><h3>IoT 환경케어 <small>온습도·가스·화재</small></h3><ul id="luE"></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tech{background:var(--soft)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:30px 0 40px;counter-reset:f}
+.flow div{background:var(--card);border:1px solid var(--line);padding:20px;position:relative}
+.flow div:first-child{border-radius:12px 0 0 12px}.flow div:last-child{border-radius:0 12px 12px 0}
+.flow div+div{border-left:0}
+.flow b{display:block;font-size:17px;color:var(--teal)}
+.flow span{font-size:14px;color:var(--mute)}
+.twocol{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px}
+.pat td:nth-child(2),.pat td:nth-child(3){white-space:nowrap}
+.pat td:last-child{text-align:right}
+.certs{list-style:none;padding:0;margin:0}
+.certs li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.certs li span{color:var(--mute);white-space:nowrap;font-size:14px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}.flow div{border:1px solid var(--line)!important;border-radius:0!important}.twocol{grid-template-columns:1fr}}
+@media(max-width:600px){.pat td:last-child{text-align:start}}
+</style>
+<section class="band tech" id="tech">
+  <div class="wrap">
+    <h2>칩부터 앱까지 직접 만듭니다</h2>
+    <p class="lead">소형화·저전력·안정화에 맞춘 센서 신호처리 기술을 바탕으로, 센서 디바이스와 유무선 게이트웨이, 모바일 앱까지 하나의 시스템으로 설계합니다. 다음 단계는 AI가 센서 데이터를 이해하는 AIoT입니다.</p>
+    <div class="flow">
+      <div><b>신호처리 칩</b><span>바이오(PPG·ECG) 센서 신호처리 칩 설계</span></div>
+      <div><b>센서 디바이스</b><span>회로·PCB 설계, 웨어러블·산업안전 기기 제작</span></div>
+      <div><b>게이트웨이</b><span>BLE 등 무선 연동, 현장 기기 통합 관리</span></div>
+      <div><b>모니터링 앱</b><span>작업자·관리자 앱, 실시간 알림과 기록</span></div>
+    </div>
+    <div class="twocol">
+      <div>
+        <h3>등록 특허</h3>
+        <table class="stack pat" style="margin-top:12px">
+          <thead><tr><th>발명의 명칭</th><th>등록번호</th><th>등록일</th><th>국가</th></tr></thead>
+          <tbody id="patBody"></tbody>
+        </table>
+      </div>
+      <div>
+        <h3>인증·지정</h3>
+        <ul class="certs" id="certList" style="margin-top:12px"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ab .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.letter p{margin:0 0 14px;font-size:17px}
+.sign{font-weight:700;margin-top:20px}
+.founder{background:var(--skyL);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:28px;align-self:start}
+.founder .role{color:var(--teal);font-weight:700;font-size:14px}
+.founder h3{font-size:24px;margin:6px 0 12px}
+.founder p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.vals div{border-top:3px solid var(--org);padding-top:10px}
+.vals b{display:block}.vals span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.ab .wrap{grid-template-columns:1fr}.vals{grid-template-columns:1fr}}
+</style>
+<section class="band ab" id="about">
+  <div class="wrap">
+    <div class="letter">
+      <span class="tag">대표 인사말</span>
+      <h2 style="margin-bottom:22px">미래를 나누는 회사가 되겠습니다</h2>
+      <p>안녕하십니까, 주식회사 엘센 대표 정진미입니다.</p>
+      <p>엘센은 2015년 한국전자통신연구원(ETRI) 연구원이 세운 회사입니다. 연구실에서 다듬은 센서 기술을 사람들이 손에 쥐고 쓰는 제품으로 만들자는 뜻에서 출발했습니다.</p>
+      <p>그 뜻은 지금 두 곳에서 자라고 있습니다. 높은 곳에서 일하는 분들의 안전고리 체결을 지켜보는 엘세이프큐, 그리고 소리 대신 빛으로 소식을 전하는 미나엘입니다. 둘 다 현장과 생활 속에서 만난 분들의 이야기에서 시작했습니다.</p>
+      <p>저희 사훈은 성실, 공의, 정직입니다. 약속한 성능을 지키고, 문제가 생기면 숨기지 않고 고객과 함께 풀어 가겠습니다. 함께하는 모든 분들과 미래를 나누는 회사가 되겠습니다.</p>
+      <p class="sign">주식회사 엘센 대표 정진미</p>
+      <span class="draft">초안 · 대표님 확인 전 문안</span>
+      <div class="vals">
+        <div><b>World's Best</b><span>세계 최고의 IoT 스마트 센서 디바이스 & 서비스</span></div>
+        <div><b>Customized</b><span>Time to Market, 고객 맞춤형 칩 모듈 & 디바이스</span></div>
+        <div><b>Together</b><span>함께하는 사람과 기업에 Joy Dream (이익 공유)</span></div>
+      </div>
+    </div>
+    <aside class="founder" aria-label="창업자 소개">
+      <span class="role">창업자 · 기술자문</span>
+      <h3>박지만</h3>
+      <p>한국전자통신연구원(ETRI)에서 24년간 책임연구원으로 일하며, 2000년대 초 전국호환 교통카드의 통합 단말기 개발 과제를 이끌었습니다.</p>
+      <p>2015년 연구 성과를 제품으로 옮기기 위해 엘센을 창업했고, 센서 장치·대면적 압력센서·추락 및 낙상 감지 등 엘센 핵심 특허의 발명자입니다.</p>
+      <p>현재 청주대학교 교수로 재직하며 엘센의 기술자문을 맡고 있습니다.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+.hist{background:var(--soft)}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
+.yr{border-top:2px solid var(--ink);padding-top:12px}
+.yr h3{font-size:26px;font-weight:800;margin-bottom:8px;color:var(--teal)}
+.yr ul{list-style:none;padding:0;margin:0}
+.yr li{display:grid;grid-template-columns:3.2em 1fr;gap:6px;padding:5px 0;font-size:15px}
+.yr li em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.partners{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.partners span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+@media(max-width:860px){.tl{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tl{grid-template-columns:1fr}}
+</style>
+<section class="band hist" id="history">
+  <div class="wrap">
+    <h2>엘센이 걸어온 길</h2>
+    <div class="tl" id="tl"></div>
+    <h3 style="margin-top:48px">함께하는 기관과 파트너</h3>
+    <div class="partners" id="partners"></div>
+  </div>
+</section>
+
+<style>
+.feat-v{display:block;position:relative;margin-top:28px;max-width:860px;border-radius:16px;overflow:hidden}.feat-v img{width:100%;height:auto;display:block}.play.big{position:absolute;left:50%;top:50%;width:72px;height:72px;transform:translate(-50%,-50%);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.vid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.vid a{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--card)}
+.vid a:hover{border-color:var(--teal)}
+.play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--org);display:grid;place-items:center}
+.vid b{display:block;font-size:15px}.vid span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.vid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.vid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="video">
+  <div class="wrap">
+    <h2>영상으로 보기</h2>
+    <p class="lead">제품이 현장에서 어떻게 동작하는지 엘센 유튜브 채널에서 확인하세요.</p>
+    <a class="feat-v" href="https://www.youtube.com/watch?v=o7Ymb85aAPc"><img src="img/video-elsafeq.jpg" width="900" height="506" alt="엘세이프큐 스마트 안전장비 소개 영상 썸네일" loading="lazy"><span class="play big"><svg width="22" height="24" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1l13 8-13 8z" fill="#fff"/></svg></span></a>
+    <div class="vid" id="vid"></div>
+  </div>
+</section>
+
+<style>
+.ct{background:linear-gradient(180deg,var(--skyL),var(--skyM));color:var(--ink)}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px)}
+.ct .lead{color:var(--mute)}
+.info{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.info li span{display:block;font-size:13px;color:var(--teal);font-weight:700}
+.info li b{font-size:18px}
+.info a{color:var(--teal)}
+form{box-shadow:0 12px 40px -18px rgba(16,60,100,.35);background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.agree input{width:20px;height:20px;margin-top:2px;flex:none}
+#done{display:none;background:var(--soft);border-radius:10px;padding:16px;font-size:15px}
+#done.on{display:block}
+#done pre{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--card);padding:10px;border-radius:8px;margin:10px 0}
+@media(max-width:860px){.ct .wrap{grid-template-columns:1fr}}@media(max-width:520px){.row2{grid-template-columns:1fr}}
+</style>
+<section class="band ct" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>도입 · 견적 문의</h2>
+      <p class="lead">엘세이프큐 현장 도입, 제품 견적, 맞춤형 센서 디바이스 개발 문의를 받습니다. 회사에서 바로 응대합니다.</p>
+      <ul class="info">
+        <li><span>대표전화</span><b><a href="tel:0429312618">042-931-2618</a></b> · 평일 10:00 ~ 17:00 (토·일·공휴일 휴무)</li>
+        <li><span>이메일</span><b><a href="mailto:smart@elssen.kr">smart@elssen.kr</a></b></li>
+        <li><span>카카오톡 채널</span><a href="http://pf.kakao.com/_xcgtxhxl">엘센 채널 바로가기</a></li>
+        <li><span>주소</span>대전광역시 유성구 테크노3로 65 한신에스메카 435호 · <a href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%ED%85%8C%ED%81%AC%EB%85%B83%EB%A1%9C%2065">지도 보기</a></li>
+      </ul>
+    </div>
+    <form id="qf" novalidate>
+      <div class="row2">
+        <label>문의 종류<select id="qType"><option>엘세이프큐 도입·견적</option><option>미나엘 (구매·사용)</option><option>맞춤형 디바이스 개발</option><option>기타</option></select></label>
+        <label>회사·기관명<input id="qOrg" autocomplete="organization"></label>
+      </div>
+      <div class="row2">
+        <label>이름 *<input id="qName" required autocomplete="name"></label>
+        <label>연락처 *<input id="qTel" required inputmode="tel" autocomplete="tel"></label>
+      </div>
+      <label>이메일<input id="qMail" type="email" autocomplete="email"></label>
+      <label>문의 내용 *<textarea id="qBody" required placeholder="현장 유형, 필요한 수량, 희망 일정 등을 적어 주시면 빠르게 안내해 드립니다."></textarea></label>
+      <label class="agree"><input type="checkbox" id="qOk" required><span>문의 응대를 위해 이름·연락처·이메일을 수집하고, 처리 후 1년간 보관하는 데 동의합니다. <a href="#privacy">개인정보처리방침</a></span></label>
+      <button class="btn o" type="submit" style="justify-self:start">문의 내용 정리하기</button>
+      <p id="err" role="alert" style="margin:0;color:#c0392b;font-size:14px"></p>
+      <div id="done" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{padding:36px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:12px}
+footer details{max-width:80ch}
+footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:32px}
+footer details p{margin:8px 0}
+.fl{display:flex;flex-wrap:wrap;gap:6px 18px}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fl"><b style="color:var(--ink)">(주)엘센 Elssen Co., Ltd.</b><span>대표 정진미</span><span>사업자등록번호 863-87-00042</span><span>대전광역시 유성구 테크노3로 65 한신에스메카 435호</span><span>Tel 042-931-2618</span><span>smart@elssen.kr</span></div>
+    <details id="privacy"><summary>개인정보처리방침</summary>
+      <p>(주)엘센은 홈페이지 문의 응대를 위해 최소한의 개인정보만 수집합니다.</p>
+      <p><b>수집 항목</b> 이름, 연락처, 이메일(선택), 회사·기관명(선택), 문의 내용 · <b>목적</b> 문의 확인과 답변, 견적 안내 · <b>보유 기간</b> 문의 처리 후 1년, 이후 지체 없이 파기 · <b>제3자 제공</b> 하지 않음</p>
+      <p>정보주체는 언제든 열람·정정·삭제·처리정지를 요청할 수 있습니다. 개인정보 보호책임자: 연락처 smart@elssen.kr, 042-931-2618</p>
+      <p>개인정보 침해 신고·상담: 개인정보분쟁조정위원회 1833-6972, 개인정보침해신고센터 118</p>
+    </details>
+    <span>미나엘·피버케어 앱 이용약관과 개인정보 정책은 각 앱에서 확인할 수 있습니다.</span>
+    <span>© ELSSEN. All Rights Reserved.</span>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const eq=[
+['hook','후크꼭','Hook KKOK','SH-B2','고소작업자의 안전고리 체결 여부를 감지하고 체결을 유도합니다. 조달청 혁신제품.',[['통신','BLE 4.2'],['크기','119×128×27mm'],['중량','100g'],['사용시간','최대 150시간'],['방수방진','IP56']]],
+['helmet','헬멧꼭','Helmet KKOK','elS-SHM1','안전모 턱끈에 달아 착용 여부를 감지합니다. 착용 초록, 미착용 빨강.',[['크기','46×26×11mm'],['중량','20g (케이스 포함)'],['사용시간','최대 250시간'],['방수방진','IP67']]],
+['check','확인꼭','Check KKOK','elS-WB-1B / 1L','작업자가 몸에 지니는 웨어러블. 안전고리·안전모 상태를 빛과 소리로 알려 줍니다.',[['크기','71×54×15mm'],['중량','89g (케이스 포함)'],['사용시간','최대 30시간'],['방수방진','IP56']]],
+['warning','알림꼭','Warning KKOK','elS-SWL1','현장 스마트 경광등. 연동 기기의 상태를 받아 경광등과 음성으로 경고합니다.',[['전원','DC 12V'],['크기','150×100×300mm'],['중량','1.1kg'],['사용시간','50시간'],['방수방진','IP56']]],
+['support','버팀꼭','Support KKOK','elS-DS1','가시설물·구조물의 기울임을 감지해 정상·주의·위험 단계별 음성으로 알립니다.',[['배터리','CR123A 교체형'],['크기','80×160×55mm'],['중량','260g'],['사용시간','6개월 이상'],['방수방진','IP67']]],
+['close','닫힘꼭','Close KKOK','elS-OS1','개구부에 설치해 열리면 음성과 LED로 알립니다. 추락사고를 막는 마지막 확인.',[['배터리','CR123A 교체형'],['크기','80×110×45mm'],['중량','200g'],['사용시간','6개월 이상'],['방수방진','IP67']]]];
+document.getElementById('eqGrid').innerHTML=eq.map(([k,n,en,m,d,sp])=>`<article class="prod"><img src="img/${k}.jpg" alt="${n} 제품 사진" loading="lazy"><div><h3>${n}</h3><span class="en">${en} · ${m}</span></div><p>${d}</p><dl class="spec">${sp.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></article>`).join('');
+const cfg=[['고소 작업','후크꼭','알림꼭','반경 15m 안 음성 경고가 필요할 때'],['고소 작업 (일반 현장)','후크꼭','확인꼭 + 알림꼭','차량 외 일반 작업 환경'],['작업자 안전모','헬멧꼭','확인꼭 + 알림꼭','개인 보호장비에 부착'],['기울임 감지만','버팀꼭 (일반형)','관제 시 알림꼭','단순 경고'],['기울임 감지 + 관리','버팀꼭 (고급형)','','음성 경고와 관제 모두'],['현장 경고 알람','알림꼭','관제 시 알림꼭 추가','기울임 감지 시 전체 알림'],['개구부 닫힘 감지','닫힘꼭','','통신형은 별도 문의']];
+document.getElementById('cfgBody').innerHTML=cfg.map(r=>`<tr>${r.map((c,i)=>i==0?`<td><b>${c}</b></td>`:`<td>${c}</td>`).join('')}</tr>`).join('');
+const luH=[['IoT 스마트 체온계 피버케어','소비자','스마트폰 앱으로 실시간 체온을 확인하고 투약·패치 알람, 가족 구성원별 체온 기록을 관리합니다.','fevercare.jpg'],['IoT 낙상감지 웨어러블 스마트 워치','산업','건설 현장 작업자의 낙상·추락을 감지하고 체온·맥박·위험지역 출입을 알립니다.','watch.jpg']];
+const luE=[['IoT 스마트 융복합 홈케어 디바이스','소비자','온습도·미세먼지·화재·냄새·소리를 감지해 디스플레이와 앱으로 알립니다.'],['IoT 스마트 모듈형 가스센서 디바이스','소비자·산업','공기청정·가스·미세먼지 모듈을 조합해 쓰는 환경 감지기입니다.'],['IoT 스마트 가스/화재 감지기','산업','가스·화재 위험 작업장을 상시 감시하고 엘센 IoT 기기와 연동됩니다.']];
+const li=a=>a.map(([n,t,d,img])=>`<li${img?' class="ph"':''}>${img?`<img src="img/${img}" alt="${n}" loading="lazy">`:''}<div><b>${n}<span class="pill">${t}</span></b><span>${d}</span></div></li>`).join('');
+document.getElementById('luH').innerHTML=li(luH);document.getElementById('luE').innerHTML=li(luE);
+const pat=[['CNT 코팅막을 이용한 대면적 압력센서','10-2319368','2021.10','한국'],['두 개의 메시층을 가지는 대면적 CNT 압력센서','10-2298162','2021.08','한국'],['웨어러블 센서 디바이스를 이용한 추락 및 낙상 감지 시스템 및 방법','10-2199204','2020.12','한국'],['센서장치 및 센싱방법','CN 106257839 B','2020.09','중국'],['환경케어용 게이트웨이를 이용한 공기질 개선 시스템과 공기질 개선 방법','10-2107240','2020.04','한국'],['센서장치 및 센싱방법','特許第6393669号','2018.08','일본'],['생체 신호 측정 방법 및 장치','10-1868688','2018.06','한국'],['센서 장치 및 센싱 방법','10-1650012','2016.08','한국'],['RFID 태그의 활성화 코드 생성 방법','10-1293911','2013.07','한국'],['센서 태그 장치 및 그 인증 방법','10-1074778','2011.10','한국'],['알고리즘 아날로그-디지털 변환기','10-1059460','2011.08','한국'],['센서 신호 처리 장치 및 이를 응용한 정보 보호 칩에서의 신뢰성 인증 방법','10-0872174','2008.11','한국'],['전파식별 태그 장치 및 그 인증 방법','10-0819031','2008.03','한국'],['RFID 리더기의 동작방법','10-0745723','2007.07','한국'],['단말기와 연동하는 통합 전파 식별 장치 및 시스템','10-0701124','2007.03','한국'],['능동형 비접촉 식별장치','10-0474473','2005.02','한국']];
+document.getElementById('patBody').innerHTML=pat.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const cert=[['혁신제품 지정 (IoT 스마트 안전고리 후크꼭)','2025.06 – 2028.06'],['기업부설연구소 인정','2016 –'],['연구개발서비스업 신고','2021'],['KGMP 인증','2021'],['ISO 14001 인증','2020'],['ISO 9001 인증','2017'],['가족친화인증','2017'],['미나엘 HIT 500 선정','2018'],['미나엘 서울인증어워드 선정','2018'],['K-Global 300 선정 (미래창조과학부)','2015']];
+document.getElementById('certList').innerHTML=cert.map(([a,b])=>`<li>${a}<span>${b}</span></li>`).join('');
+const tl=[['2025',[['6','후크꼭 조달청 혁신제품 선정'],['9','대한민국 안전산업박람회 참가, 엘세이프큐 6종 전시'],['10','SK브로드밴드 후크꼭·확인꼭·알림꼭 납품 수주'],['12','KT서비스 버킷차 안전고리 체결감지 알람 디바이스 납품 수주']]],['2024',[['9','엘세이프큐 스마트 산업안전제품 6종 출시']]],['2023',[['11','수자원공사 안전보건전시회 참가']]],['2022',[['9','대전브랜드 공동브랜딩 업무협약']]],['2021',[['10','제2연구소 확장'],['11','KGMP 인증 획득']]],['2020',[['11','기술산업 및 경제 육성을 위한 업무협약'],['12','ISO 14001 인증 획득']]],['2019',[['1','한신에스메카 435호 본사 이전'],['5','Pressao Medical NDA 체결'],['6','현대 L&C NDA 체결'],['8','SK텔레콤, ADT NDA 체결']]],['2018',[['5','미나엘 서울인증어워드 선정'],['7','미나엘 HIT 500 선정']]],['2017',[['5','ETRI 융합센터 13동 입주'],['8','ISO 9001 인증 획득'],['12','가족친화인증 획득']]],['2016',[['4','기업부설연구소 설립']]],['2015',[['1','창업아카데미 캠프 수상'],['4','(주)엘센 법인 창업 (ETRI 연구원 창업)'],['4','벤처기업 인증'],['5','ETRI 11동 입주'],['12','K-Global 300 선정']]]];
+document.getElementById('tl').innerHTML=tl.map(([y,it])=>`<div class="yr"><h3>${y}</h3><ul>${it.map(([m,t])=>`<li><em>${m}월</em><span>${t}</span></li>`).join('')}</ul></div>`).join('');
+document.getElementById('partners').innerHTML=['한국전자통신연구원 ETRI','중소벤처기업부','창업진흥원','정보통신산업진흥원 NIPA','대전테크노파크','대전창조경제혁신센터','대전정보문화산업진흥원 DICIA','SLP TECH','(주)파트넷'].map(p=>`<span>${p}</span>`).join('');
+const vid=[['6ebkny1OHhY','후크꼭 사용 영상','스마트 안전고리'],['NQXHkP2NkGA','헬멧꼭 사용 영상','스마트 턱끈'],['erzi8WIh3Ig','알림꼭 사용 영상','안전고리·안전모 연동'],['mOhmlYofIsg','버팀꼭 사용 영상','스마트 변위계'],['BwKZFa3xvgM','닫힘꼭 사용 영상','개구부 개폐 감지'],['oId696noqWw','확인꼭 사용 영상','스마트 웨어러블'],['shzdibWSojw','미나엘 홍보 영상','스마트 무드등'],['U7n9DG5iqCs','(주)엘센 회사소개','회사소개']];
+document.getElementById('vid').innerHTML=vid.map(([id,t,s])=>`<a href="https://www.youtube.com/watch?v=${id}"><span class="play"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1l13 8-13 8z" fill="#fff"/></svg></span><span><b>${t}</b><span>${s}</span></span></a>`).join('');
+const m=document.getElementById('menu'),n=document.getElementById('nav');
+m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('open');m.setAttribute('aria-expanded','false')}});
+const f=document.getElementById('qf'),done=document.getElementById('done'),err=document.getElementById('err');
+const v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{e.preventDefault();err.textContent='';
+ if(!v('qName')||!v('qTel')||!v('qBody')){err.textContent='이름, 연락처, 문의 내용을 입력해 주세요.';return}
+ if(!document.getElementById('qOk').checked){err.textContent='개인정보 수집에 동의해 주세요.';return}
+ const txt=`[${v('qType')}]\n회사·기관: ${v('qOrg')||'-'}\n이름: ${v('qName')}\n연락처: ${v('qTel')}\n이메일: ${v('qMail')||'-'}\n\n${v('qBody')}`;
+ const href='mailto:smart@elssen.kr?subject='+encodeURIComponent('[홈페이지 문의] '+v('qType'))+'&body='+encodeURIComponent(txt);
+ done.innerHTML=`<b>문의 내용이 정리됐습니다.</b> 아래 버튼으로 메일을 보내거나, 내용을 복사해 smart@elssen.kr로 보내 주세요.<pre>${esc(txt)}</pre><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn o" href="${esc(href)}">메일 앱으로 보내기</a><button type="button" class="btn w" id="cp">내용 복사</button></div>`;
+ done.classList.add('on');
+ document.getElementById('cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='복사됨'}catch(_){ev.target.textContent='복사가 막혔어요. 직접 선택해 복사해 주세요'}});
+});
+}
+</script>
+</body>
+</html>
