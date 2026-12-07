@@ -39,7 +39,7 @@ def header(group, file):
     gnb.append(f'<li class="buy"><a href="{STORE}">미나엘 구매</a></li>')
     return f'''<header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html"><img class="lg" src="img/logo.png" alt="elssen The Smart Sensor" width="588" height="201"></a>
+    <a class="logo" href="index.html"><img class="lg" src="img/logo.png" alt="elssen The Smart Sensor" width="616" height="229"></a>
     <ul class="gnb">{"".join(gnb)}</ul>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="mnav" aria-label="메뉴 열기"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 3h26M8 11h20M2 19h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   </div>
@@ -306,7 +306,7 @@ about = '''<style>
   </div>
   <div class="two" style="margin-top:48px">
     <div><h3>CI</h3><p class="lead" style="font-size:16px">사람의 얼굴과 e를 품은 나무 심볼은 사람을 향한 기술, 그리고 함께 자라는 회사를 뜻합니다. 슬로건은 The Smart Sensor입니다.</p></div>
-    <div style="background:#fff;border-radius:16px;padding:28px;border:1px solid var(--line)"><img src="img/logo.png" alt="elssen The Smart Sensor 로고" width="588" height="201" style="width:100%;height:auto"></div>
+    <div style="background:#fff;padding:28px;border:1px solid var(--line)"><img src="img/logo.png" alt="elssen The Smart Sensor 로고" width="616" height="229" style="width:100%;height:auto"></div>
   </div>
 </div></section>
 ''' + CONTACT_BAND

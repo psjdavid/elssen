@@ -30,9 +30,9 @@ img{max-width:100%}
 /* header */
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top>.wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:1290px;min-height:72px}
-.logo{display:block;flex:none}.lg{height:40px;width:auto;display:block;border-radius:6px}
-:root[data-theme=dark] .lg{background:#fff;padding:3px 6px}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lg{background:#fff;padding:3px 6px}}
+.logo{display:block;flex:none}.lg{height:44px;width:auto;display:block;border-radius:0}
+:root[data-theme=dark] .lg{background:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lg{background:#fff}}
 .gnb{display:flex;margin-left:auto;gap:2px;list-style:none;padding:0;margin-block:0}
 .gnb>li{position:relative}
 .gnb>li>a{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px}
