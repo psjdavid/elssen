@@ -48,28 +48,26 @@
 }
 
 {
-  // 네이버 지도: data-key에 Client ID가 있을 때만 불러오고, 실패하면 약도를 그대로 둡니다.
-  const box = document.getElementById('nmap');
+  // 카카오 지도: data-key에 JavaScript 키가 있을 때만 불러오고, 실패하면 약도를 그대로 둡니다.
+  const box = document.getElementById('kmap');
   const key = box && box.dataset.key;
   if (key) {
     const s = document.createElement('script');
-    s.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(key);
-    s.onload = () => {
-      const pos = new naver.maps.LatLng(+box.dataset.lat, +box.dataset.lng);
+    s.src = 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=' + encodeURIComponent(key);
+    s.onload = () => kakao.maps.load(() => {
+      const pos = new kakao.maps.LatLng(+box.dataset.lat, +box.dataset.lng);
       box.innerHTML = '';
       box.style.padding = '0';
       box.style.height = '360px';
-      const map = new naver.maps.Map(box, { center: pos, zoom: 16, zoomControl: true,
-        zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT } });
-      const marker = new naver.maps.Marker({ map, position: pos });
-      const info = new naver.maps.InfoWindow({
-        content: '<div style="padding:8px 12px;font-size:13px;font-weight:700;color:#1f6fa6;white-space:nowrap"></div>',
-        borderColor: '#1f6fa6', anchorSize: new naver.maps.Size(10, 8)
-      });
-      info.open(map, marker);
-      const el = info.getContentElement && info.getContentElement();
-      if (el) el.textContent = box.dataset.name;
-    };
+      const map = new kakao.maps.Map(box, { center: pos, level: 3 });
+      new kakao.maps.Marker({ map, position: pos });
+      const label = document.createElement('div');
+      label.textContent = box.dataset.name;
+      label.style.cssText = 'padding:6px 10px;background:#1f6fa6;color:#fff;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;margin-bottom:46px';
+      new kakao.maps.CustomOverlay({ map, position: pos, content: label, yAnchor: 1 });
+      map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+      window.addEventListener('resize', () => { map.relayout(); map.setCenter(pos); });
+    });
     document.head.appendChild(s);
   }
 }
