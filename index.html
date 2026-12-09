@@ -21,46 +21,22 @@
   </div>
 </header>
   <nav class="mnav" id="mnav" aria-label="전체 메뉴">
-    <div class="mtop"><span>Welcome to ELSSEN</span><button id="mclose" aria-label="메뉴 닫기">×</button></div>
+    <div class="mtop"><span>Welcome to ELSSEN Homepage !</span><button id="mclose" aria-label="메뉴 닫기">×</button></div>
     <details><summary>회사소개</summary><a href="about.html">CEO 인사말</a><a href="history.html">연혁</a><a href="certs.html">특허·인증</a><a href="partners.html">파트너</a></details><details><summary>제품</summary><a href="elsafeq.html">엘세이프큐 (산업안전)</a><a href="minael.html">미나엘</a><a href="healthcare.html">IoT 헬스케어</a><a href="environment.html">IoT 환경케어</a><a href="technology.html">IoT 센서기술</a></details><details><summary>AIoT 서비스</summary><a href="aiot.html#health">스마트 헬스케어</a><a href="aiot.html#safety">스마트 재난안전</a><a href="aiot.html#platform">스마트 플랫폼</a></details><details><summary>고객센터</summary><a href="videos.html">홍보영상</a><a href="notice.html">공지사항</a><a href="contact.html">문의하기</a><a href="contact.html#map">오시는 길</a></details>
     <div class="mbtns"><a class="o" href="https://naver.me/xvSQJUlY">미나엘 구매</a><a href="contact.html">도입·견적 문의</a></div>
   </nav>
 <main>
 
-<style>
-.hero{background:linear-gradient(180deg,var(--skyL),var(--bg));padding:clamp(40px,6vw,80px) max(5vw,16px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
-.hero p{font-size:17px;color:var(--mute);max-width:46ch;margin:18px 0 0}
-.kick{font-weight:700;color:var(--teal);margin-bottom:14px;display:block}
-.facts{background:var(--skyM)}.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.facts div{padding:20px max(2vw,14px);border-left:1px solid rgba(31,111,166,.18)}.facts div:first-child{border-left:0}
-.facts b{display:block;color:var(--teal);font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1}.facts span{font-size:14px;color:var(--mute)}
-.sec-h{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-bottom:32px}
-.sec-h h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.01em;font-weight:800}.sec-h h2 b{color:var(--teal)}
-.sec-h p{margin:0;color:var(--mute);font-size:17px}
-.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.big2 a{position:relative;display:block;border-radius:18px;overflow:hidden;text-decoration:none;min-height:320px;background:var(--card);border:1px solid var(--line)}
-.big2 img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
-.big2 .tx{padding:20px 76px 22px 22px}.big2 .tx b{font-size:22px;display:block}.big2 .tx span{color:var(--mute);font-size:15px}
-.big2 .go{position:absolute;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff;font-size:20px}
-.mini{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.mini a{padding:10px 16px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}.mini a:hover{border-color:var(--teal);color:var(--teal)}
-.sol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.sol a{text-align:center;padding:24px 16px;text-decoration:none;border-left:1px solid var(--line)}.sol a:first-child{border-left:0}
-.sol img{width:72px;height:72px;object-fit:contain}.sol b{display:block;margin-top:14px;font-size:18px}.sol span{font-size:14px;color:var(--mute)}
-.sol a:hover b{color:var(--teal)}
-@media(max-width:760px){.hero .wrap,.big2{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.sec-h{grid-template-columns:1fr;gap:8px}}
-@media(max-width:560px){.sol{grid-template-columns:1fr}.sol a{border-left:0;border-top:1px solid var(--line)}.sol a:first-child{border-top:0}}
-</style>
-<section class="hero"><div class="wrap">
-  <div>
-    <span class="kick">ETRI 연구원 창업기업 · IoT 스마트센서 디바이스</span>
-    <h1>현장의 신호를 읽어<br>사람을 지킵니다</h1>
-    <p>엘센은 센서와 회로를 직접 설계하고, 디바이스부터 게이트웨이와 앱까지 만드는 회사입니다. 고소작업 현장의 안전고리에서 집 안의 작은 무드등까지, 놓치기 쉬운 신호를 사람에게 전합니다.</p>
-    <div class="btns"><a class="btn o" href="contact.html">도입·견적 문의</a><a class="btn w" href="elsafeq.html">엘세이프큐 보기</a></div>
+<section class="slider" aria-label="주요 소개" aria-roledescription="carousel">
+  <div class="slides" id="slides">
+    <div class="slide" style="background-image:url(img/minael-desk.jpg)"><div class="wrap"><p class="sk">ETRI 연구원 창업기업 · The Smart Sensor</p><h1>IoT 기반 스마트센서 디바이스 분야의<br>기술선도 우수기업</h1><a class="sbtn" href="about.html">회사소개 →</a></div></div>
+    <div class="slide" style="background-image:url(img/hero-hook.jpg)"><div class="wrap"><p class="sk">스마트 산업안전 시스템 엘세이프큐</p><h2>현장의 신호를 읽어<br>사람을 지킵니다</h2><a class="sbtn" href="elsafeq.html">엘세이프큐 보기 →</a></div></div>
+    <div class="slide" style="background-image:url(img/minael-room.jpg)"><div class="wrap"><p class="sk">스마트 무드등 미나엘</p><h2>소리 대신 빛으로<br>소식을 전합니다</h2><a class="sbtn" href="minael.html">미나엘 보기 →</a></div></div>
   </div>
-  <img class="pic shadow" src="img/hero-hook.jpg" width="1600" height="839" alt="파이프에 걸린 스마트 안전고리 후크꼭, 체결 상태를 알리는 초록 불이 켜져 있다">
-</div></section>
+  <button class="sarr prev" id="sPrev" aria-label="이전 슬라이드">‹</button>
+  <button class="sarr next" id="sNext" aria-label="다음 슬라이드">›</button>
+  <div class="sdots" id="sDots"></div>
+</section>
 <section class="facts" aria-label="주요 사실"><div class="wrap">
   <div><b>2015</b><span>ETRI 연구원 창업</span></div>
   <div><b>16건</b><span>등록 특허 (한국·중국·일본)</span></div>
@@ -68,33 +44,43 @@
   <div><b>6종</b><span>엘세이프큐 산업안전 라인업</span></div>
 </div></section>
 <section class="band"><div class="wrap">
-  <div class="sec-h"><h2><b>P</b>RODUCT</h2><p>사물인터넷 서비스를 위한 스마트 센서 디바이스를 고객이 요구하는 대로 설계하고 제작해, 믿을 수 있는 데이터를 빠르게 공급합니다.</p></div>
-  <div class="big2">
-    <a href="elsafeq.html"><img src="img/video-elsafeq.jpg" alt="엘세이프큐 스마트 안전장비: 스마트 안전고리, 웨어러블, 턱끈 디바이스, 경광등" loading="lazy"><div class="tx"><span class="tag" style="margin:0 0 8px">B2B · 산업안전</span><b>엘세이프큐 ElsafeQ</b><span>안전고리·안전모·기울임·개구부를 지켜보는 스마트 산업안전 시스템</span></div><span class="go" aria-hidden="true">→</span></a>
-    <a href="minael.html"><img src="img/minael-desk.jpg" alt="책상 위의 미나엘" loading="lazy"><div class="tx"><span class="tag" style="margin:0 0 8px">B2C · 스마트 무드등</span><b>미나엘 Minael</b><span>전화와 메시지를 소리 대신 빛으로 알려 주는 무드등</span></div><span class="go" aria-hidden="true">→</span></a>
+  <div class="sec-h"><h2><b class="c1">P</b>RODUCT</h2><p>사물인터넷 서비스를 위한 각종 스마트 센서 디바이스를 고객이 요구하는 맞춤형 설계 및 제작을 통해 데이터의 신뢰성을 확보하고 빠른 공급을 이루어 냅니다.</p></div>
+  <div class="pblocks">
+    <a class="pb c1" href="elsafeq.html"><img src="img/hook.jpg" alt="" loading="lazy"><span><small>IoT 환경/안전 센서 DEVICE</small><b>엘세이프큐 ElsafeQ</b><em>더보기 →</em></span></a>
+    <a class="pb c2" href="minael.html"><img src="img/minael-colors.jpg" alt="" loading="lazy"><span><small>IoT 스마트 무드등</small><b>미나엘 Minael</b><em>더보기 →</em></span></a>
   </div>
-  <div class="mini"><a href="healthcare.html">IoT 헬스케어 디바이스</a><a href="environment.html">IoT 환경케어 디바이스</a><a href="technology.html">IoT 센서기술</a></div>
+  <div class="pblocks sm">
+    <a href="healthcare.html"><b>IoT 헬스/의료 센서 DEVICE</b><em>더보기 →</em></a>
+    <a href="environment.html"><b>IoT 환경케어 센서 DEVICE</b><em>더보기 →</em></a>
+    <a href="technology.html"><b>IoT 센서기술</b><em>더보기 →</em></a>
+  </div>
 </div></section>
 <section class="band soft"><div class="wrap">
-  <div class="sec-h"><h2><b>S</b>OLUTION</h2><p>센서 데이터를 모으고 이해해, 건강과 현장 안전을 지키는 AIoT 서비스를 제공합니다.</p></div>
+  <div class="sec-h"><h2><b class="c2">S</b>OLUTION</h2><p>IoT 기반의 상용화 가능한 센서가 부착된 스마트 웨어 및 헬스케어 디바이스로 사용자 맞춤형 컨디션 지수와 건강정보, 현장 안전 정보를 제공합니다.</p></div>
   <div class="sol">
-    <a href="aiot.html#health"><img src="img/ico-health.png" alt=""><b>스마트 헬스케어</b><span>체온·맥박으로 건강 이상 신호 확인</span></a>
-    <a href="aiot.html#safety"><img src="img/ico-env.png" alt=""><b>스마트 재난안전</b><span>가스·화재·현장 위험 사전 감지</span></a>
-    <a href="aiot.html#platform"><img src="img/ico-platform.png" alt=""><b>스마트 플랫폼</b><span>데이터 수집·분석과 맞춤 서비스</span></a>
+    <a href="aiot.html#health"><img src="img/ico-health-g.png" alt=""><b>스마트 헬스/의료</b><span>체온·맥박으로 건강 이상 신호 확인</span></a>
+    <a href="aiot.html#safety"><img src="img/ico-env-g.png" alt=""><b>스마트 환경/안전</b><span>가스·화재·현장 위험 사전 감지</span></a>
+    <a href="aiot.html#platform"><img src="img/ico-platform-g.png" alt=""><b>스마트 플랫폼</b><span>데이터 수집·분석과 맞춤 서비스</span></a>
   </div>
 </div></section>
-<section class="band cta-band"><div class="wrap">
-<style>.cta-band{background:linear-gradient(180deg,var(--skyL),var(--skyM))}.cta-band .wrap{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}.cta-band p{margin:8px 0 0;color:var(--mute)}</style>
-<div><h2>도입·견적이 필요하신가요?</h2><p>대표전화 042-931-2618 · 평일 10:00 ~ 17:00 · smart@elssen.kr</p></div>
-<div class="btns" style="margin:0"><a class="btn o" href="contact.html">문의하기</a><a class="btn w" href="http://pf.kakao.com/_xcgtxhxl">카카오톡 채널</a></div>
+<section class="cs-band"><div class="wrap">
+  <h2>CUSTOMER CENTER</h2>
+  <p>제품 도입·견적, 사용 문의 모두 친절하게 안내해 드립니다.</p>
+  <div class="cs-btns">
+    <a class="cs-tel" href="tel:0429312618"><b>대표전화 : 042-931-2618</b><span>(평일 10:00 ~ 17:00)</span></a>
+    <a class="cs-kakao" href="http://pf.kakao.com/_xcgtxhxl"><span class="ch" aria-hidden="true">Ch</span>카카오채널 바로가기</a>
+    <a class="cs-online" href="contact.html">온라인문의 →</a>
+  </div>
 </div></section>
 </main>
 <footer>
   <div class="wrap">
-    <div class="flinks"><a href="contact.html">문의하기</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html#map">오시는 길</a></div>
-    <div class="fl"><b style="color:var(--ink)">(주)엘센 Elssen Co., Ltd.</b><span>대표 정진미</span><span>사업자등록번호 863-87-00042</span></div>
-    <div class="fl"><span>대전광역시 유성구 테크노3로 65 한신에스메카 435호</span><span>Tel 042-931-2618</span><span>smart@elssen.kr</span><span>평일 10:00 ~ 17:00 (토·일·공휴일 휴무)</span></div>
-    <span>© ELSSEN. All Rights Reserved.</span>
+    <div class="flinks"><a href="privacy.html">개인정보처리방침</a><span aria-hidden="true">|</span><a href="noemail.html">이메일무단수집거부</a><span aria-hidden="true">|</span><a href="contact.html">고객센터</a></div>
+    <div class="finfo">
+      <div class="fl"><span>(주)엘센</span><span>대표 정진미</span><span>사업자등록번호 863-87-00042</span></div>
+      <div class="fl"><span>주소 : 대전광역시 유성구 테크노3로 65 한신에스메카 435호</span><span>근무시간 : 월~금 10:00 ~ 17:00 (토·일·공휴일 휴무)</span><span>전화 : 042-931-2618</span><span>smart@elssen.kr</span></div>
+      <p class="copy">Copyright © ELSSEN. All Rights Reserved.</p>
+    </div>
   </div>
 </footer>
 <script src="js/site.js"></script>

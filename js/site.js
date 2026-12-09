@@ -71,3 +71,29 @@
     document.head.appendChild(s);
   }
 }
+
+{
+  // 홈 슬라이드: 화살표·점·좌우 키, 7초마다 자동 넘김 (움직임 줄이기 설정 시 멈춤)
+  const box = document.getElementById('slides');
+  if (box) {
+    const slides = [...box.children];
+    const dots = document.getElementById('sDots');
+    let i = 0, timer = null;
+    slides.forEach((_, n) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', (n + 1) + '번 슬라이드');
+      b.addEventListener('click', () => { go(n); stop(); });
+      dots.appendChild(b);
+    });
+    const mark = () => [...dots.children].forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
+    const go = n => { i = (n + slides.length) % slides.length; box.scrollTo({ left: box.clientWidth * i }); mark(); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    document.getElementById('sPrev').addEventListener('click', () => { go(i - 1); stop(); });
+    document.getElementById('sNext').addEventListener('click', () => { go(i + 1); stop(); });
+    box.addEventListener('scroll', () => { const n = Math.round(box.scrollLeft / box.clientWidth); if (n !== i) { i = n; mark(); } }, { passive: true });
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });
+    mark();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(i + 1), 7000);
+    box.addEventListener('pointerdown', stop);
+  }
+}
